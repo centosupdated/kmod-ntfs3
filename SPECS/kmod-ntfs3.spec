@@ -1,6 +1,6 @@
 %global pkg ntfs3
 
-%global kernel_version 4.18.0-315.el8
+%global kernel_version 4.18.0-326.el8
 
 %global _use_internal_dependency_generator 0
 %global __find_requires /usr/lib/rpm/redhat/find-requires
@@ -19,7 +19,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.15
-Release:          1%{?dist}
+Release:          2%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2
@@ -124,5 +124,8 @@ fi
 
 
 %changelog
+* Mon Nov 01 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 5.15-2
+- Rebuild for 4.18.0-326.el8
+
 * Mon Nov 01 2021 Peter Georg <peter.georg@physik.uni-regensburg.de> - 5.15-1
 - Initial version
