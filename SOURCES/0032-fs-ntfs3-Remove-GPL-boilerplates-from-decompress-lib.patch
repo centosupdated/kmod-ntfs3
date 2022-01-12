@@ -1,0 +1,121 @@
+From 989e795bfe360cca0affb0a4224f37bd8494b46d Mon Sep 17 00:00:00 2001
+From: Kari Argillander <kari.argillander@gmail.com>
+Date: Fri, 27 Aug 2021 00:44:41 +0300
+Subject: [Backport 989e795bfe36] src: Remove GPL boilerplates from
+ decompress lib files
+
+Files already have SDPX identifier so no reason to keep boilerplates in
+these files anymore.
+
+Signed-off-by: Kari Argillander <kari.argillander@gmail.com>
+Acked-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/lib/decompress_common.c | 13 -------------
+ src/lib/decompress_common.h | 14 --------------
+ src/lib/lzx_decompress.c    | 13 -------------
+ src/lib/xpress_decompress.c | 13 -------------
+ 4 files changed, 53 deletions(-)
+
+diff --git a/src/lib/decompress_common.c b/src/lib/decompress_common.c
+index 850d8e8c8f1fc75aa46e8f236b0c682daaf30d8f..e96652240859b1dc96720176639526c2aa611398 100644
+--- a/src/lib/decompress_common.c
++++ b/src/lib/decompress_common.c
+@@ -3,19 +3,6 @@
+  * decompress_common.c - Code shared by the XPRESS and LZX decompressors
+  *
+  * Copyright (C) 2015 Eric Biggers
+- *
+- * This program is free software: you can redistribute it and/or modify it under
+- * the terms of the GNU General Public License as published by the Free Software
+- * Foundation, either version 2 of the License, or (at your option) any later
+- * version.
+- *
+- * This program is distributed in the hope that it will be useful, but WITHOUT
+- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+- * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+- * details.
+- *
+- * You should have received a copy of the GNU General Public License along with
+- * this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+ #include "decompress_common.h"
+diff --git a/src/lib/decompress_common.h b/src/lib/decompress_common.h
+index 66297f398403f13abe05f3b5af1aa7c5674351e8..2d70ae42f1b511f3b43af7a9b886ac1ffd21822b 100644
+--- a/src/lib/decompress_common.h
++++ b/src/lib/decompress_common.h
+@@ -1,22 +1,8 @@
+ /* SPDX-License-Identifier: GPL-2.0-or-later */
+-
+ /*
+  * decompress_common.h - Code shared by the XPRESS and LZX decompressors
+  *
+  * Copyright (C) 2015 Eric Biggers
+- *
+- * This program is free software: you can redistribute it and/or modify it under
+- * the terms of the GNU General Public License as published by the Free Software
+- * Foundation, either version 2 of the License, or (at your option) any later
+- * version.
+- *
+- * This program is distributed in the hope that it will be useful, but WITHOUT
+- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+- * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+- * details.
+- *
+- * You should have received a copy of the GNU General Public License along with
+- * this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+ #include <linux/string.h>
+diff --git a/src/lib/lzx_decompress.c b/src/lib/lzx_decompress.c
+index 77a381a693d117e3e8c4860130880fedf3af868e..6b16f07073c12cf349cfa1cfe6bcbf0168b38d28 100644
+--- a/src/lib/lzx_decompress.c
++++ b/src/lib/lzx_decompress.c
+@@ -6,19 +6,6 @@
+  * this is the only size used in System Compression.
+  *
+  * Copyright (C) 2015 Eric Biggers
+- *
+- * This program is free software: you can redistribute it and/or modify it under
+- * the terms of the GNU General Public License as published by the Free Software
+- * Foundation, either version 2 of the License, or (at your option) any later
+- * version.
+- *
+- * This program is distributed in the hope that it will be useful, but WITHOUT
+- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+- * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+- * details.
+- *
+- * You should have received a copy of the GNU General Public License along with
+- * this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+ #include "decompress_common.h"
+diff --git a/src/lib/xpress_decompress.c b/src/lib/xpress_decompress.c
+index 3d98f36a981e672d4d924b5fcbaf655d18d96355..769c6d3dde674f39cc5c088390b69d15fc3dd8b9 100644
+--- a/src/lib/xpress_decompress.c
++++ b/src/lib/xpress_decompress.c
+@@ -5,19 +5,6 @@
+  * based on the code from wimlib.
+  *
+  * Copyright (C) 2015 Eric Biggers
+- *
+- * This program is free software: you can redistribute it and/or modify it under
+- * the terms of the GNU General Public License as published by the Free Software
+- * Foundation, either version 2 of the License, or (at your option) any later
+- * version.
+- *
+- * This program is distributed in the hope that it will be useful, but WITHOUT
+- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+- * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+- * details.
+- *
+- * You should have received a copy of the GNU General Public License along with
+- * this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+ #include "decompress_common.h"
+-- 
+2.31.1
+
