@@ -1,0 +1,31 @@
+From 7ea04817866a5ac369f1a33d1b86d06a695aaedb Mon Sep 17 00:00:00 2001
+From: Kari Argillander <kari.argillander@gmail.com>
+Date: Thu, 9 Sep 2021 21:09:33 +0300
+Subject: [Backport 7ea04817866a] src: Change EINVAL to ENOMEM when
+ d_make_root fails
+
+Change EINVAL to ENOMEM when d_make_root fails because that is right
+errno.
+
+Signed-off-by: Kari Argillander <kari.argillander@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/super.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/super.c b/src/super.c
+index 1e01184f4ee251c05f6df6a54ea29e289dc11a52..642bd63932d09edef15321dc3878ba3e3eb6d4b1 100644
+--- a/src/super.c
++++ b/src/super.c
+@@ -1284,7 +1284,7 @@ static int ntfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	sb->s_root = d_make_root(inode);
+ 
+ 	if (!sb->s_root) {
+-		err = -EINVAL;
++		err = -ENOMEM;
+ 		goto out;
+ 	}
+ 
+-- 
+2.31.1
+

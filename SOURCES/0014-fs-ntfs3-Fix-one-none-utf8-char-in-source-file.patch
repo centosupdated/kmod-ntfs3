@@ -1,0 +1,31 @@
+From be87e821fdb5ec8c6d404f29e118130c7879ce5b Mon Sep 17 00:00:00 2001
+From: Kari Argillander <kari.argillander@gmail.com>
+Date: Wed, 18 Aug 2021 04:06:47 +0300
+Subject: [Backport be87e821fdb5] src: Fix one none utf8 char in source
+ file
+
+In one source file there is for some reason non utf8 char. But hey this
+is fs development so this kind of thing might happen.
+
+Signed-off-by: Kari Argillander <kari.argillander@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/frecord.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/frecord.c b/src/frecord.c
+index c3121bf9c62fd82c27302b9337b1a5c6a4a61bef..e377d72477dfba95eb73a2a78a1c43ebc1f6f456 100644
+--- a/src/frecord.c
++++ b/src/frecord.c
+@@ -1784,7 +1784,7 @@ enum REPARSE_SIGN ni_parse_reparse(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 		/*
+ 		 * WOF - Windows Overlay Filter - used to compress files with lzx/xpress
+ 		 * Unlike native NTFS file compression, the Windows Overlay Filter supports
+-		 * only read operations. This means that it doesn’t need to sector-align each
++		 * only read operations. This means that it doesn't need to sector-align each
+ 		 * compressed chunk, so the compressed data can be packed more tightly together.
+ 		 * If you open the file for writing, the Windows Overlay Filter just decompresses
+ 		 * the entire file, turning it back into a plain file.
+-- 
+2.31.1
+
