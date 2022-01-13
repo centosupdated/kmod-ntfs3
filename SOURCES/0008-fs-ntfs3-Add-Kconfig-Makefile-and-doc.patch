@@ -1,0 +1,59 @@
+From 12dad495eaab95e0bb784c43869073617c513ea4 Mon Sep 17 00:00:00 2001
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Date: Fri, 13 Aug 2021 17:21:30 +0300
+Subject: [Backport 12dad495eaab] src: Add Kconfig, Makefile and doc
+
+This adds Kconfig, Makefile and doc
+
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/Makefile | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 src/Makefile
+
+diff --git a/src/Makefile b/src/Makefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..279701b62bbeaed684abc1e2a4d448f71c403e95
+--- /dev/null
++++ b/src/Makefile
+@@ -0,0 +1,36 @@
++# SPDX-License-Identifier: GPL-2.0
++#
++# Makefile for the ntfs3 filesystem support.
++#
++
++# to check robot warnings
++ccflags-y += -Wint-to-pointer-cast \
++	$(call cc-option,-Wunused-but-set-variable,-Wunused-const-variable) \
++	$(call cc-option,-Wold-style-declaration,-Wout-of-line-declaration)
++
++obj-$(CONFIG_NTFS3_FS) += ntfs3.o
++
++ntfs3-y :=	attrib.o \
++		attrlist.o \
++		bitfunc.o \
++		bitmap.o \
++		dir.o \
++		fsntfs.o \
++		frecord.o \
++		file.o \
++		fslog.o \
++		inode.o \
++		index.o \
++		lznt.o \
++		namei.o \
++		record.o \
++		run.o \
++		super.o \
++		upcase.o \
++		xattr.o
++
++ntfs3-$(CONFIG_NTFS3_LZX_XPRESS) += $(addprefix lib/,\
++		decompress_common.o \
++		lzx_decompress.o \
++		xpress_decompress.o \
++		)
+\ No newline at end of file
+-- 
+2.31.1
+

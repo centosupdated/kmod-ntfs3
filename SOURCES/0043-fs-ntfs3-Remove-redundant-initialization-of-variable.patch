@@ -1,0 +1,33 @@
+From 0327c6d01a97a3242cf10717819994aa6e095a1d Mon Sep 17 00:00:00 2001
+From: Colin Ian King <colin.king@canonical.com>
+Date: Fri, 3 Sep 2021 14:24:58 +0100
+Subject: [Backport 0327c6d01a97] src: Remove redundant initialization of
+ variable err
+
+The variable err is being initialized with a value that is never read, it
+is being updated later on. The assignment is redundant and can be removed.
+
+Addresses-Coverity: ("Unused value")
+Signed-off-by: Colin Ian King <colin.king@canonical.com>
+Reviewed-by: Kari Argillander <kari.argillander@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/index.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/index.c b/src/index.c
+index 0daca9adc54c79084743efc2487b49a0ac0d3227..b1175542d854c44550858ce7620df68b99ee7b86 100644
+--- a/src/index.c
++++ b/src/index.c
+@@ -1401,7 +1401,7 @@ int indx_find_raw(struct ntfs_index *indx, struct ntfs_inode *ni,
+ static int indx_create_allocate(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 				CLST *vbn)
+ {
+-	int err = -ENOMEM;
++	int err;
+ 	struct ntfs_sb_info *sbi = ni->mi.sbi;
+ 	struct ATTRIB *bitmap;
+ 	struct ATTRIB *alloc;
+-- 
+2.31.1
+

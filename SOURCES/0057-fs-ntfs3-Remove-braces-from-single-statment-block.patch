@@ -1,0 +1,34 @@
+From 2829e39e0e8add377508b3c6ef4cf48e6db324fb Mon Sep 17 00:00:00 2001
+From: Kari Argillander <kari.argillander@gmail.com>
+Date: Tue, 7 Sep 2021 11:34:40 +0300
+Subject: [Backport 2829e39e0e8a] src: Remove braces from single statment
+ block
+
+Remove braces from single statment block as they are not needed. Also
+Linux kernel coding style guide recommend this and checkpatch warn about
+this.
+
+Signed-off-by: Kari Argillander <kari.argillander@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+---
+ src/frecord.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/frecord.c b/src/frecord.c
+index 2f8af53da219c3486f2d5eef5d2f5a136c126b9e..1e1a09034f65b023872d86b866ee5b3907634506 100644
+--- a/src/frecord.c
++++ b/src/frecord.c
+@@ -2903,9 +2903,8 @@ bool ni_remove_name_undo(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
+ 		memcpy(Add2Ptr(attr, SIZEOF_RESIDENT), de + 1, de_key_size);
+ 		mi_get_ref(&ni->mi, &de->ref);
+ 
+-		if (indx_insert_entry(&dir_ni->dir, dir_ni, de, sbi, NULL, 1)) {
++		if (indx_insert_entry(&dir_ni->dir, dir_ni, de, sbi, NULL, 1))
+ 			return false;
+-		}
+ 	}
+ 
+ 	return true;
+-- 
+2.31.1
+
