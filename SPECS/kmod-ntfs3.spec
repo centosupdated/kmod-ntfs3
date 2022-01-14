@@ -1,6 +1,6 @@
 %global pkg ntfs3
 
-%global kernel_version 5.14.0-39.el9
+%global kernel_version 5.14.0-41.el9
 
 %global debug_package %{nil}
 
@@ -15,7 +15,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.15
-Release:          5%{?dist}
+Release:          6%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2
@@ -120,6 +120,9 @@ fi
 
 
 %changelog
+* Fri Jan 14 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.15-6
+- Rebuild for 5.14.0-41.el9
+
 * Sun Dec 26 2021 Kmods SIG <sig-kmods@centosproject.org> - 5.15-5
 - Rebuild for 5.14.0-39.el9
 
