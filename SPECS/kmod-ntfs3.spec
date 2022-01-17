@@ -2,7 +2,7 @@
 
 %global driver_version 5.14.0-0.el9
 
-%global kernel_version 5.14.0-31.el9
+%global kernel_version 5.14.0-34.el9
 
 %global debug_package %{nil}
 
@@ -17,7 +17,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.14.0.0
-Release:          1%{?dist}
+Release:          2%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2
@@ -226,6 +226,9 @@ fi
 
 
 %changelog
+* Mon Jan 17 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-2
+- Rebuild for 5.14.0-34.el9
+
 * Thu Jan 13 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-1
 - Switch to EL kernel source and versioning
 - kABI tracking kmod package (kernel >= 5.14.0-31.el9)
