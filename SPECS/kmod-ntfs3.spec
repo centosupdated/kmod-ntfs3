@@ -17,7 +17,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.14.0.0
-Release:          6%{?dist}
+Release:          7%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2
@@ -129,7 +129,7 @@ Patch102:         0102-fs-ntfs3-Check-for-NULL-pointers-in-ni_try_remove_at.patc
 Patch103:         0103-merge.patch
 Patch9999:        9999-enable-ntfs3.patch
 
-ExclusiveArch:    x86_64 aarch64
+ExclusiveArch:    x86_64 aarch64 ppc64le
 
 BuildRequires:    elfutils-libelf-devel
 BuildRequires:    gcc
@@ -226,6 +226,9 @@ fi
 
 
 %changelog
+* Wed Jan 19 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 5.14.0.0-7
+- Enable ppc64le
+
 * Mon Jan 17 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-6
 - Rebuild for 5.14.0-41.el9
 
