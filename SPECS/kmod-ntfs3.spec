@@ -20,7 +20,7 @@ Version:          5.14.0.0
 Release:          7%{?dist}
 Summary:          NTFS filesystem support
 
-License:          GPLv2
+License:          GPLv2 and GPLv2+
 URL:              https://www.kernel.org/
 
 Source0:          %{pkg}-%{driver_version}.tar.xz
