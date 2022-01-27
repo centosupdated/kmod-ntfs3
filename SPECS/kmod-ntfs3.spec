@@ -158,6 +158,11 @@ Requires(post):   %{_sbindir}/weak-modules
 Requires(postun): %{_sbindir}/weak-modules
 
 
+%if "%{version}" == "5.14.0.0" && "%{release}" == "7%{?dist}"
+Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-6%{?dist}
+%endif
+
+
 %description
 This package provides the required kernel module (ntfs3) to mount devices
 formatted with the Windows OS native file system (NTFS) up to version 3.1.
