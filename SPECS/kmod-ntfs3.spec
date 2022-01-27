@@ -21,7 +21,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18.0.0
-Release:          2%{?dist}
+Release:          3%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2 and GPLv2+
@@ -167,6 +167,16 @@ Requires(post):   %{_sbindir}/weak-modules
 Requires(postun): %{_sbindir}/weak-modules
 
 
+%if "%{version}" == "4.18.0.0" && "%{release}" == "2%{?dist}"
+Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-1%{?dist}
+%endif
+
+%if "%{version}" == "4.18.0.0" && "%{release}" == "3%{?dist}"
+Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-1%{?dist}
+Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-2%{?dist}
+%endif
+
+
 %description
 This package provides the required kernel module (ntfs3) to mount devices
 formatted with the Windows OS native file system (NTFS) up to version 3.1.
@@ -235,6 +245,9 @@ fi
 
 
 %changelog
+* Thu Jan 27 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18.0.0-3
+- Add obsoletes for update path
+
 * Sat Jan 22 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18.0.0-2
 - Enable ppc64le
 
