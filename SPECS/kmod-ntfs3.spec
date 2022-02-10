@@ -17,7 +17,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.14.0.0
-Release:          14%{?dist}
+Release:          15%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2 and GPLv2+
@@ -127,6 +127,9 @@ Patch100:         0100-fs-ntfs3-Refactor-ni_parse_reparse.patch
 Patch101:         0101-fs-ntfs3-Refactor-ntfs_read_mft.patch
 Patch102:         0102-fs-ntfs3-Check-for-NULL-pointers-in-ni_try_remove_at.patch
 Patch103:         0103-merge.patch
+Patch104:         0104-mm-don-t-include-linux-blkdev.h-in-linux-backing-dev.patch
+Patch105:         0105-ntfs3-use-bdev_nr_bytes-instead-of-open-coding-it.patch
+Patch106:         0106-ntfs3-use-sync_blockdev_nowait.patch
 Patch9999:        9999-enable-ntfs3.patch
 
 ExclusiveArch:    x86_64 aarch64 ppc64le
@@ -157,6 +160,10 @@ Requires(postun): %{_sbindir}/depmod
 Requires(post):   %{_sbindir}/weak-modules
 Requires(postun): %{_sbindir}/weak-modules
 
+
+%if "%{version}" == "5.14.0.0" && "%{release}" == "15%{?dist}"
+Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-14%{?dist}
+%endif
 
 %if "%{version}" == "5.14.0.0" && "%{release}" == "7%{?dist}"
 Obsoletes:        kmod-%{pkg} = %{?epoch:%{epoch}:}%{version}-6%{?dist}
@@ -231,6 +238,10 @@ fi
 
 
 %changelog
+* Thu Feb 10 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 5.14.0.0-15
+- Backport upstream changes from v5.15 to v5.16
+- Missing iov_iter commit a6294593
+
 * Thu Feb 10 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-14
 - Rebuild for 5.14.0-56.el9
 

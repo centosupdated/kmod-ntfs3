@@ -1,0 +1,31 @@
+From ccdf774189b6466457ca9c7de1fe9ed18547d249 Mon Sep 17 00:00:00 2001
+From: Christoph Hellwig <hch@lst.de>
+Date: Mon, 20 Sep 2021 14:33:14 +0200
+Subject: [Backport ccdf774189b6] mm: don't include <linux/blkdev.h> in
+ <linux/backing-dev.h>
+
+Move inode_to_bdi out of line to avoid having to include blkdev.h.
+
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Link: https://lore.kernel.org/r/20210920123328.1399408-4-hch@lst.de
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ src/file.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/file.c b/src/file.c
+index 43b1451bff539576cd03c0f624708bf65b959270..a3cd3c3f091ec58b3d0626ae4e125555c11d8593 100644
+--- a/src/file.c
++++ b/src/file.c
+@@ -8,6 +8,7 @@
+  */
+ 
+ #include <linux/backing-dev.h>
++#include <linux/blkdev.h>
+ #include <linux/buffer_head.h>
+ #include <linux/compat.h>
+ #include <linux/falloc.h>
+-- 
+2.31.1
+
