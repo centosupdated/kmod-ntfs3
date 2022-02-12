@@ -2,7 +2,7 @@
 
 %global driver_version 5.14.0-0.el9
 
-%global kernel_version 5.14.0-56.el9
+%global kernel_version 5.14.0-57.el9
 
 %global debug_package %{nil}
 
@@ -17,7 +17,7 @@
 
 Name:             kmod-%{pkg}
 Version:          5.14.0.0
-Release:          15%{?dist}
+Release:          16%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2 and GPLv2+
@@ -238,6 +238,9 @@ fi
 
 
 %changelog
+* Sat Feb 12 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-16
+- Rebuild for 5.14.0-57.el9
+
 * Thu Feb 10 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 5.14.0.0-15
 - Backport upstream changes from v5.15 to v5.16
 - Missing iov_iter commit a6294593
