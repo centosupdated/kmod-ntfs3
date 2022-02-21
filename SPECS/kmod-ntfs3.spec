@@ -130,6 +130,7 @@ Patch103:         0103-merge.patch
 Patch104:         0104-mm-don-t-include-linux-blkdev.h-in-linux-backing-dev.patch
 Patch105:         0105-ntfs3-use-bdev_nr_bytes-instead-of-open-coding-it.patch
 Patch106:         0106-ntfs3-use-sync_blockdev_nowait.patch
+Patch107:         0107-iov_iter-Turn-iov_iter_fault_in_readable-into-fault_.patch
 Patch9999:        9999-enable-ntfs3.patch
 
 ExclusiveArch:    x86_64 aarch64 ppc64le
@@ -240,6 +241,7 @@ fi
 %changelog
 * Fri Feb 18 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-18
 - Rebuild for 5.14.0-60.el9
+- Add missing backport
 
 * Tue Feb 15 2022 Kmods SIG <sig-kmods@centosproject.org> - 5.14.0.0-17
 - Rebuild for 5.14.0-58.el9
