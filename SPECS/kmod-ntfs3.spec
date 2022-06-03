@@ -2,7 +2,7 @@
 
 %global driver_version 4.18.0-0.el8
 
-%global kernel_version 4.18.0-358.el8
+%global kernel_version 4.18.0-394.el8
 
 %global _use_internal_dependency_generator 0
 %global __find_requires /usr/lib/rpm/redhat/find-requires
@@ -21,7 +21,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18.0.0
-Release:          3%{?dist}
+Release:          4%{?dist}
 Summary:          NTFS filesystem support
 
 License:          GPLv2 and GPLv2+
@@ -240,6 +240,9 @@ fi
 
 
 %changelog
+* Fri Jun 03 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.0-4
+- Rebuild for 4.18.0-394.el8
+
 * Sun Jan 23 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.0-3
 - Rebuild for 4.18.0-358.el8
 
