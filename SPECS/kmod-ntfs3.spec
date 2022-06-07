@@ -134,7 +134,7 @@ Patch103:         0103-merge.patch
 Patch9001:        9001-Remove-idmap-mount-support.patch
 Patch9002:        9002-Compat-Replace-copy_page_from_iter_atomic-by-iov_ite.patch
 Patch9003:        9003-Compat-Replace-BIO_MAX_VECS-by-BIO_MAX_PAGES.patch
-Patch9004:        9004-Compat-Replace-readahead-by-readpages.patch
+#Patch9004:        9004-Compat-Replace-readahead-by-readpages.patch
 Patch9005:        9005-Compat-Add-fiemap_prep-function.patch
 Patch9999:        9999-enable-ntfs3.patch
 
@@ -242,6 +242,7 @@ fi
 %changelog
 * Fri Jun 03 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.0-4
 - Rebuild for 4.18.0-394.el8
+- Disable 9004-Compat-Replace-readahead-by-readpages.patch
 
 * Sun Jan 23 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.0-3
 - Rebuild for 4.18.0-358.el8
